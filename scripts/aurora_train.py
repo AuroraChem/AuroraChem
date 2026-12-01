@@ -495,7 +495,7 @@ if __name__ == "__main__":
                 loss = loss_func(pred, true_batch, chem_weights, patch_size)
                 temp_valid_metrics.append(loss.item())
     
-                print(f"VALID BATCH: {len(temp_valid_metrics)} / {n_valid} for {time.time() - start_valid} seconds (BATCHING {batch_time}s, TRAIN {forward_time}s). ", flush=True)
+                print(f"VALID BATCH: {len(temp_valid_metrics)} / {n_valid} for {np.round(time.time() - start_valid, 2)} seconds (BATCHING {np.round(batch_time, 2)}s, TRAIN {np.round(forward_time, 2)}s). ", flush=True)
     
         valid_metrics.append(np.array(temp_valid_metrics).mean())
     

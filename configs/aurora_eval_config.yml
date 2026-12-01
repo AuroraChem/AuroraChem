@@ -1,11 +1,11 @@
-run_name: "ft_tr18_te19_E5_D_W_P_LC_oh_no_no2_cl_o3_co_14co_MOREEPOCH_CORRECTED_MAES_DOY_S41"
+run_name: "git_repo_test"
 device: 0
 start: "2019-01-01 00"
 end: "2019-12-31 12"
 
 # paths
-data_dir: "path/to/data"
-output_dir: "path/to/output"
+data_dir: "/home/disk/hermes06/ejkim1/AURORA/Data"
+output_dir: "/home/disk/hermes06/ejkim1/AURORA/"
 
 # model and data settings
 patch_size: 1
