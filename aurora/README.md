@@ -1,10 +1,10 @@
 # Modified Aurora
 
-This folder is a modified copy of Microsoft's Aurora model, version 1.8.0
+This folder is a modified copy of Microsoft's Aurora model, version 1.6.0
 (`microsoft-aurora` on PyPI/conda-forge; https://github.com/microsoft/aurora),
 distributed under the MIT License in `LICENSE.txt`.
 
-Files modified from the 1.8.0 release:
+Files modified from the 1.6.0 release:
 
 - `__init__.py`
 - `_version.py`

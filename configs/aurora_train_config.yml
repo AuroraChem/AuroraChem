@@ -1,9 +1,9 @@
-run_name: "git_repo_test"
+run_name: "final_model_weights"
 gpu: 0
 
 # paths
-data_dir: "/home/disk/hermes06/ejkim1/AURORA/Data"
-output_dir: "/home/disk/hermes06/ejkim1/AURORA/"
+data_dir: "/path/to/data"
+output_dir: "/path/to/output"
 
 # Run config
 save_weights: True

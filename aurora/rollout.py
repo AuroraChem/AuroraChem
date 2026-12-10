@@ -347,7 +347,6 @@ def rollout_nudged(model: Aurora,
     batch = batch.crop(model.patch_size)
     batch = batch.to(p.device)
 
-    ## TODO
     ## Make list of datetimes for full test domain
     n_test = (roll_end - roll_start) // timedelta(hours=6)
     test_idxs = (np.arange(0, n_test)).astype(int)
@@ -429,7 +428,6 @@ def rollout_nudged(model: Aurora,
     chem_var_list = ["OH", "NO", "NO2", "Cl", "O3", "CO", "C14O"]
     met_var_list = ["t", "q", "u", "v", "z"]
 
-    ## TODO: matching doy_idx to training doy_idx - this is INCORRECT!  
     year_start = datetime(roll_start.year, 1, 1, 0, 0)
     day_idx_start = int((roll_start - year_start).total_seconds() // (6 * 3600))    
 
@@ -464,13 +462,8 @@ def rollout_nudged(model: Aurora,
         hour_t1 = np.int_(pred.metadata.time[0].hour / 6)
         hour_t2 = np.int_(pred.metadata.time[1].hour / 6)
         
-        ## TODO: should day_idx be the prediction field's day or the last input field's day?
+        ## the last input field's day
         day_idx = pred.metadata.time[1].timetuple().tm_yday - 1
-
-        ## TODO: matching doy_idx to training doy_idx - this is INCORRECT!  
-        doy_idx = (day_idx_start + 1 + step_count) % 365
-
-        print(f"DOY IDX: {doy_idx}", flush=True)
 
         expected = int((pred.metadata.time[1] - year_start).total_seconds() // (6 * 3600))
         assert expected == day_idx_start + 1 + step_count, \
@@ -487,8 +480,6 @@ def rollout_nudged(model: Aurora,
         batch.static_vars["tod_sin"] = torch.from_numpy(tod_sin[hour_t2]).to(device=device_name, dtype=dtype)
         batch.static_vars["dow_cos"] = torch.from_numpy(dow_cos[(day_t2.weekday() + 1) % 7]).to(device=device_name, dtype=dtype)
         batch.static_vars["dow_sin"] = torch.from_numpy(dow_sin[(day_t2.weekday() + 1) % 7]).to(device=device_name, dtype=dtype)
-        # batch.static_vars["doy_cos"] = torch.from_numpy(doy_cos[(day_idx + 1) % 365]).to(device=device_name, dtype=dtype)
-        # batch.static_vars["doy_sin"] = torch.from_numpy(doy_sin[(day_idx + 1) % 365]).to(device=device_name, dtype=dtype)
         batch.static_vars["doy_cos"] = torch.from_numpy(doy_cos[(day_idx) % 365]).to(device=device_name, dtype=dtype)
         batch.static_vars["doy_sin"] = torch.from_numpy(doy_sin[(day_idx) % 365]).to(device=device_name, dtype=dtype)
 

@@ -1,11 +1,11 @@
-run_name: "git_repo_test"
+run_name: "final_model_weights"
 device: 0
 start: "2019-01-01 00"
 end: "2019-12-31 12"
 
 # paths
-data_dir: "/home/disk/hermes06/ejkim1/AURORA/Data"
-output_dir: "/home/disk/hermes06/ejkim1/AURORA/"
+data_dir: "/path/to/data"
+output_dir: "/path/to/output"
 
 # model and data settings
 patch_size: 1

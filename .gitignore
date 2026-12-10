@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model outputs (archived on Zenodo, not GitHub)
+*.nc
+*.npz
+*.pth
+*.pt
+
+# Generated figures and movies
+*.png
+*.gif
+*.mp4
+
+# Internal review notes
+EVAL_REVISIONS.md
+
+# Visualization code (not part of the release; notebooks only need constants.py)
+src/visualization/*
+!src/visualization/__init__.py
+!src/visualization/constants.py
+
+# Environments and editors
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+
+# Notebooks (not in first release)
+notebooks/
