@@ -27,7 +27,7 @@ cd AuroraChem
 pip install -r requirements.txt
 ```
 
-`aurora/` is a modified copy of Microsoft Aurora 1.8.0 (see `aurora/README.md`). Do not install `microsoft-aurora` separately. Run all scripts from the repository root so that this copy is imported.
+`aurora/` is a modified copy of Microsoft Aurora 1.6.0 (see `aurora/README.md`). Do not install `microsoft-aurora` separately. Run all scripts from the repository root so that this copy is imported.
 
 ---
 
@@ -77,7 +77,7 @@ data_dir/
 | Emissions (input only) | Monthly anthropogenic CO, NO<sub>x</sub>, NH<sub>3</sub>, SO<sub>2</sub> | [CAMS global emission inventories](https://ads.atmosphere.copernicus.eu/datasets/cams-global-emission-inventories) |
 | Static (input only) | Land-sea mask, soil type, topography | ERA5 |
 
-[TODO: data sources and download instructions]
+Training data for AuroraChem v1.0 are available at 10.5281/zenodo.24730499.
 
 ---
 
@@ -129,7 +129,7 @@ Rollouts are written as netCDF files to `output_dir`, named `<run_name>_<start>_
 
 ## Trained weights
 
-[TODO: Zenodo DOI and link]
+Model weights for AuroraChem v1.0 are available at 10.5281/zenodo.24730499.
 
 Place `<run_name>_best_weights.pth` and `<run_name>_norm_stats.npz` in `output_dir/Weights/` and set `run_name` in `configs/aurora_eval_config.yml` to match.
 
